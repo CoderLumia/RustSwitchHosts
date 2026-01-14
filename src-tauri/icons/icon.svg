@@ -1,0 +1,141 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 深色科技感背景渐变 -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F172A;stop-opacity:1" />
+      <stop offset="30%" style="stop-color:#1E293B;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#334155;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#475569;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Rust 橙色渐变（科技感） -->
+    <linearGradient id="rustGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B35;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#F7931E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFD23F;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- 蓝色科技感渐变 -->
+    <linearGradient id="techBlueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#60A5FA;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#93C5FD;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- 发光效果 -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- 网格纹理 -->
+    <pattern id="gridPattern" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1E293B" stroke-width="0.5" opacity="0.3"/>
+    </pattern>
+  </defs>
+  
+  <!-- 背景圆形（深色科技感） -->
+  <circle cx="256" cy="256" r="240" fill="url(#bgGradient)"/>
+  <circle cx="256" cy="256" r="240" fill="url(#gridPattern)" opacity="0.2"/>
+  
+  <!-- 外圈发光边框 -->
+  <circle cx="256" cy="256" r="240" fill="none" stroke="url(#techBlueGradient)" stroke-width="3" opacity="0.6" filter="url(#glow)"/>
+  
+  <!-- 中心主机/服务器图标（科技感设计） -->
+  <g transform="translate(256, 200)">
+    <!-- 主机外壳（带科技感边框） -->
+    <rect x="-90" y="-30" width="180" height="110" rx="10" fill="#0F172A" opacity="0.8"/>
+    <rect x="-90" y="-30" width="180" height="110" rx="10" fill="none" stroke="url(#techBlueGradient)" stroke-width="2" opacity="0.8"/>
+    
+    <!-- 主机主体（带渐变和发光） -->
+    <rect x="-80" y="-20" width="160" height="90" rx="8" fill="url(#techBlueGradient)" opacity="0.9" filter="url(#glow)"/>
+    
+    <!-- 主机屏幕/面板 -->
+    <rect x="-70" y="-10" width="140" height="70" rx="4" fill="#0F172A" opacity="0.95"/>
+    
+    <!-- 屏幕内容（代码行效果） -->
+    <g opacity="0.6">
+      <line x1="-60" y1="0" x2="60" y2="0" stroke="#3B82F6" stroke-width="1.5"/>
+      <line x1="-60" y1="10" x2="40" y2="10" stroke="#60A5FA" stroke-width="1.5"/>
+      <line x1="-60" y1="20" x2="50" y2="20" stroke="#3B82F6" stroke-width="1.5"/>
+      <line x1="-60" y1="30" x2="30" y2="30" stroke="#60A5FA" stroke-width="1.5"/>
+      <line x1="-60" y1="40" x2="55" y2="40" stroke="#3B82F6" stroke-width="1.5"/>
+    </g>
+    
+    <!-- 指示灯（带发光效果） -->
+    <circle cx="-50" cy="70" r="5" fill="#10B981" filter="url(#glow)"/>
+    <circle cx="0" cy="70" r="5" fill="#F59E0B" filter="url(#glow)"/>
+    <circle cx="50" cy="70" r="5" fill="#EF4444" filter="url(#glow)"/>
+    
+    <!-- 网络连接线（科技感脉冲效果） -->
+    <g opacity="0.7">
+      <path d="M -100 50 Q -130 30 -160 10" stroke="url(#techBlueGradient)" stroke-width="3" fill="none" filter="url(#glow)"/>
+      <path d="M 100 50 Q 130 30 160 10" stroke="url(#techBlueGradient)" stroke-width="3" fill="none" filter="url(#glow)"/>
+      <!-- 脉冲点 -->
+      <circle cx="-130" cy="30" r="3" fill="#60A5FA" filter="url(#glow)"/>
+      <circle cx="130" cy="30" r="3" fill="#60A5FA" filter="url(#glow)"/>
+    </g>
+  </g>
+  
+  <!-- Rust 齿轮图标（右上角，科技感设计） -->
+  <g transform="translate(380, 120) rotate(15)">
+    <!-- 外圈发光 -->
+    <circle cx="0" cy="0" r="40" fill="url(#rustGradient)" opacity="0.3" filter="url(#glow)"/>
+    <!-- 齿轮主体 -->
+    <circle cx="0" cy="0" r="35" fill="url(#rustGradient)" opacity="0.95"/>
+    <circle cx="0" cy="0" r="28" fill="#0F172A"/>
+    <!-- 中心圆 -->
+    <circle cx="0" cy="0" r="18" fill="url(#rustGradient)" opacity="0.8"/>
+    <!-- 齿轮齿（8个，更精细） -->
+    <g fill="url(#rustGradient)">
+      <rect x="-3" y="-42" width="6" height="14" rx="2"/>
+      <rect x="-3" y="28" width="6" height="14" rx="2"/>
+      <rect x="-42" y="-3" width="14" height="6" rx="2"/>
+      <rect x="28" y="-3" width="14" height="6" rx="2"/>
+      <!-- 对角齿轮齿 -->
+      <rect x="26" y="-26" width="6" height="14" rx="2" transform="rotate(45)"/>
+      <rect x="-32" y="26" width="6" height="14" rx="2" transform="rotate(45)"/>
+      <rect x="-32" y="-26" width="6" height="14" rx="2" transform="rotate(-45)"/>
+      <rect x="26" y="26" width="6" height="14" rx="2" transform="rotate(-45)"/>
+    </g>
+  </g>
+  
+  <!-- 切换箭头（底部，科技感设计） -->
+  <g transform="translate(256, 380)">
+    <!-- 箭头背景（带发光） -->
+    <path d="M -50 -25 L 0 -30 L 50 -25 L 0 -35 Z" fill="url(#techBlueGradient)" opacity="0.3" filter="url(#glow)"/>
+    <path d="M -50 25 L 0 30 L 50 25 L 0 35 Z" fill="url(#techBlueGradient)" opacity="0.3" filter="url(#glow)"/>
+    <!-- 箭头主体 -->
+    <path d="M -45 -20 L 0 -25 L 45 -20" stroke="url(#techBlueGradient)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+    <path d="M -45 20 L 0 25 L 45 20" stroke="url(#techBlueGradient)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+    <!-- 中心连接点 -->
+    <circle cx="0" cy="0" r="4" fill="url(#techBlueGradient)" filter="url(#glow)"/>
+  </g>
+  
+  <!-- 文字标识（科技感字体效果） -->
+  <g transform="translate(256, 320)">
+    <!-- 文字阴影/发光效果 -->
+    <text x="0" y="0" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#0F172A" text-anchor="middle" opacity="0.5">RSH</text>
+    <!-- 文字主体 -->
+    <text x="0" y="0" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="url(#techBlueGradient)" text-anchor="middle" filter="url(#glow)">RSH</text>
+  </g>
+  
+  <!-- 装饰性科技线条（四角） -->
+  <g opacity="0.4">
+    <!-- 左上角 -->
+    <line x1="50" y1="50" x2="80" y2="50" stroke="url(#techBlueGradient)" stroke-width="2" filter="url(#glow)"/>
+    <line x1="50" y1="50" x2="50" y2="80" stroke="url(#techBlueGradient)" stroke-width="2" filter="url(#glow)"/>
+    <!-- 右上角 -->
+    <line x1="462" y1="50" x2="432" y2="50" stroke="url(#techBlueGradient)" stroke-width="2" filter="url(#glow)"/>
+    <line x1="462" y1="50" x2="462" y2="80" stroke="url(#techBlueGradient)" stroke-width="2" filter="url(#glow)"/>
+    <!-- 左下角 -->
+    <line x1="50" y1="462" x2="80" y2="462" stroke="url(#techBlueGradient)" stroke-width="2" filter="url(#glow)"/>
+    <line x1="50" y1="462" x2="50" y2="432" stroke="url(#techBlueGradient)" stroke-width="2" filter="url(#glow)"/>
+    <!-- 右下角 -->
+    <line x1="462" y1="462" x2="432" y2="462" stroke="url(#techBlueGradient)" stroke-width="2" filter="url(#glow)"/>
+    <line x1="462" y1="462" x2="462" y2="432" stroke="url(#techBlueGradient)" stroke-width="2" filter="url(#glow)"/>
+  </g>
+</svg>

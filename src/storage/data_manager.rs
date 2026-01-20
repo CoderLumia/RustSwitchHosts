@@ -54,9 +54,10 @@ impl DataManager {
         } else {
             // 文件不存在，检查目录权限
             if let Some(parent) = self.data_path.parent() {
-                match std::fs::metadata(parent) {
+                // 尝试创建目录（如果不存在）
+                match std::fs::create_dir_all(parent) {
                     Ok(_) => Ok(()),
-                    Err(e) => Err(format!("无法访问数据目录: {}", e)),
+                    Err(e) => Err(format!("无法创建数据目录: {}", e)),
                 }
             } else {
                 Ok(())

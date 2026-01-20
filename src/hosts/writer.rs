@@ -155,9 +155,9 @@ pub fn read_hosts_file() -> Result<String, String> {
         return Err(format!("Hosts file does not exist: {:?}", hosts_path));
     }
     
-    // 尝试读取文件
-    match fs::read_to_string(&hosts_path) {
-        Ok(content) => Ok(content),
+    // 读取文件原始字节
+    let bytes = match fs::read(&hosts_path) {
+        Ok(b) => b,
         Err(e) => {
             let error_msg = format!(
                 "Failed to read hosts file at {:?}: {} (Error kind: {:?})",
@@ -166,9 +166,47 @@ pub fn read_hosts_file() -> Result<String, String> {
                 e.kind()
             );
             eprintln!("{}", error_msg);
-            Err(error_msg)
+            return Err(error_msg);
         }
+    };
+    
+    // 尝试解码
+    let content = decode_file_content(&bytes)?;
+    Ok(content)
+}
+
+// 尝试用多种编码解码文件内容
+fn decode_file_content(bytes: &[u8]) -> Result<String, String> {
+    // 如果文件为空，直接返回空字符串
+    if bytes.is_empty() {
+        return Ok(String::new());
     }
+    
+    // 调试：显示文件的前几个字节
+    eprintln!("[DEBUG] File first 10 bytes: {:?}", &bytes[..std::cmp::min(10, bytes.len())]);
+    eprintln!("[DEBUG] File length: {} bytes", bytes.len());
+    
+    // 1. 检查并跳过 UTF-8 BOM (EF BB BF)
+    let (content_bytes, has_bom) = if bytes.len() >= 3 && 
+        bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF {
+        eprintln!("[DEBUG] Detected UTF-8 BOM");
+        (&bytes[3..], true)
+    } else {
+        (bytes, false)
+    };
+    
+    // 2. 尝试直接使用 UTF-8 解码（最常见的编码）
+    eprintln!("[DEBUG] Trying UTF-8");
+    if let Ok(content) = std::str::from_utf8(content_bytes) {
+        eprintln!("[DEBUG] Successfully decoded as UTF-8{}", if has_bom { " with BOM" } else { "" });
+        return Ok(content.to_string());
+    }
+    
+    // 3. 尝试使用 UTF-8 损失解码（处理可能的编码错误）
+    eprintln!("[DEBUG] Trying UTF-8 lossy");
+    let content = String::from_utf8_lossy(content_bytes);
+    eprintln!("[DEBUG] Successfully decoded as UTF-8 lossy");
+    Ok(content.to_string())
 }
 
 pub fn write_hosts_file(content: &str) -> Result<(), String> {
